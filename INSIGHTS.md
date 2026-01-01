@@ -270,3 +270,253 @@ A simple, rules-based approach that:
 - Requires only monthly rebalancing
 
 Not magic. Not prediction. Just following the money.
+
+---
+
+## Part 7: The Curve Fitting Question (Honest Assessment)
+
+### The Uncomfortable Truth
+
+After building this strategy, we had to ask: **Did we just curve fit at every step?**
+
+```
+Step 1: Found 0.4% slope works on NALCO
+        → "Let's test if this is curve fitting"
+
+Step 2: Tested on metal stocks
+        → "Hmm, only NALCO outperforms, but drawdowns better"
+
+Step 3: Tested on all sectors
+        → "These 6-7 sectors work well"
+
+Step 4: Narrowed to 3-4 "best" sectors
+        → Wait... aren't we just curve fitting at sector level now?
+```
+
+### What's Fitted vs What's Fundamental
+
+| Element | Robust (Fundamental) | Fitted (Data-Specific) |
+|---------|---------------------|------------------------|
+| 200 DMA as reference | YES - widely used by institutions | - |
+| Slope filter concept | YES - momentum is real | - |
+| Exact slope threshold (0.4%) | - | FITTED |
+| Exact lookback (10 days) | - | FITTED |
+| Sector selection | MAYBE | MAYBE |
+| Top 3 concentration | - | FITTED |
+
+### The Difference Between Curve Fitting and Fundamental Analysis
+
+**Pure Curve Fitting:**
+> "3.7% threshold with 11-day lookback works best on NALCO"
+> (No reason WHY - just fits the data)
+
+**Fundamental + Parameters:**
+> "Cyclical sectors trend because of economic cycles. We use 200 DMA because institutions use it. We add slope because momentum persists."
+> (There's a WHY behind it)
+
+### What's Actually Robust
+
+```
+ROBUST (Will likely persist):
+- Trend following works (proven across decades, all markets)
+- Cyclical sectors trend (by definition - economic cycles)
+- Drawdown reduction is real (math, not luck)
+- 200 DMA is institutional reference (self-fulfilling)
+
+UNCERTAIN (Might not persist):
+- Exact threshold parameters (0.4% vs 0.5% vs 0.3%)
+- Which specific sectors will trend next
+- Whether past sector leaders will lead again
+
+DEFINITELY FITTED:
+- Selecting "winning" sectors based on backtest
+- Specific parameter optimization
+```
+
+### The Honest Recommendation
+
+**Don't pre-select sectors. Let the signal do the selection.**
+
+```python
+# Include all cyclical sectors
+SECTORS = [
+    'NIFTY_AUTO',      # Cyclical - keep
+    'NIFTY_METAL',     # Cyclical - keep
+    'NIFTY_REALTY',    # Cyclical - keep
+    'NIFTY_INFRA',     # Cyclical - keep
+    'NIFTY_PSU_BANK',  # Cyclical - keep
+    'NIFTY_IT',        # Somewhat cyclical - keep
+    'NIFTY_PHARMA',    # Less cyclical - but keep anyway
+]
+
+# Don't pre-select winners
+# Let the SIGNAL tell you what's working
+# If Pharma trends, you'll be in it
+# If it doesn't, you won't
+```
+
+**The signal IS the selection mechanism.** We don't need to pre-pick sectors.
+
+---
+
+## Part 8: Will These Sectors Work In The Future?
+
+### Sector-by-Sector Fundamental Analysis
+
+| Sector | Why It Trended | Future Driver | Verdict |
+|--------|----------------|---------------|---------|
+| **NIFTY_REALTY** | Rate cycles, urbanization | Rate cycles are eternal, India urbanization has decades | HIGH CONFIDENCE |
+| **NIFTY_AUTO** | Economic cycles, EMI sensitivity | India's car penetration still low, EV transition | HIGH CONFIDENCE |
+| **NIFTY_METAL** | China demand, commodity cycles | India infra push, green transition metals | HIGH CONFIDENCE |
+| **NIFTY_INFRA** | Government capex | Depends on fiscal policy | CONDITIONAL |
+| **NIFTY_PSU_BANK** | NPA cycle, rate cycles | Big NPA swing is behind us | LOWER CONFIDENCE |
+| **NIFTY_PHARMA** | COVID was one-time | No structural trend driver | LOW CONFIDENCE |
+| **NIFTY_IT** | US tech spending, rupee | AI disruption unpredictable | UNCERTAIN |
+
+### Top 3 For Forward-Looking Confidence
+
+1. **NIFTY_REALTY** - Rate-driven, urbanization, most cyclical by nature
+2. **NIFTY_AUTO** - Economic cycles, structural demand, EV transition waves
+3. **NIFTY_METAL** - India infra buildout, green transition, supply cycles
+
+### The Key Insight
+
+**Don't select based on backtest performance. Select based on:**
+- Is the sector cyclical by nature?
+- Are the cycle drivers permanent (rate cycles, economic cycles)?
+- Is it high-beta enough to generate clear signals?
+
+---
+
+## Part 9: Practical Execution - The T+2 Problem
+
+### The Problem
+
+```
+Day 0: Strategy says EXIT sector, go to cash
+Day 0: You redeem mutual fund
+Day 2: Money hits your account (T+2)
+Day 1: Strategy says BUY new sector
+Day 1: You have no money! Still waiting for settlement
+```
+
+### The Solution: Liquid ETFs
+
+| ETF | What It Is | Liquidity |
+|-----|------------|-----------|
+| Nippon Liquid BeES | Liquid fund as ETF | Instant (T+0) |
+| ICICI Prudential Liquid ETF | Same | Instant |
+
+**How it works:**
+```
+Day 0: Sell sector ETF/stocks
+Day 0: Immediately buy Liquid BeES
+       (Money stays in demat, no settlement wait)
+
+Day 5: Strategy says BUY new sector
+Day 5: Sell Liquid BeES
+Day 5: Immediately buy new sector ETF
+
+No gap. No waiting.
+```
+
+### Recommended Portfolio Structure
+
+```
+STRUCTURE:
+├── 70-80% in Sector ETFs or Top Stocks
+│   (Top 3-4 stocks from each qualifying sector)
+│
+└── 20-30% in Liquid BeES
+    (Always liquid, earns 6%, buffer for transitions)
+
+EXECUTION:
+1. Monthly rebalance (not daily, so T+2 is manageable)
+2. Use Liquid BeES as parking, not debt MFs
+3. Keep buffer so you're never fully stuck
+4. Use stocks/ETFs, not mutual funds for sectors
+```
+
+### Don't Use Mutual Funds
+
+For this strategy, use:
+1. Individual stocks (top 3-4 from each sector)
+2. Sector ETFs where available
+3. Liquid BeES for cash parking
+
+Everything trades on exchange. T+1 settlement. No redemption queues.
+
+---
+
+## Part 10: Final Framework
+
+### What We Know
+
+```
+PROVEN:
+✓ Trend following works across markets and decades
+✓ Cyclical sectors trend (by definition)
+✓ 200 DMA + slope identifies trends effectively
+✓ Drawdown reduction is consistent and meaningful
+✓ Concentration in winners beats diversification
+
+UNCERTAIN:
+? Exact parameters may need future adjustment
+? Specific sector leadership will rotate
+? Past performance doesn't guarantee future results
+```
+
+### The Honest Stance
+
+```
+We have a trend-following system.
+It worked on cyclical sectors in the past.
+We BELIEVE cyclical sectors will continue to cycle.
+We might be wrong.
+We size positions accordingly.
+```
+
+### Implementation Checklist
+
+- [ ] Use broad sector list (don't over-select)
+- [ ] Let signals pick sectors (not our opinions)
+- [ ] Monthly rebalancing (not more frequent)
+- [ ] Use Liquid ETFs for cash parking
+- [ ] Accept that parameters might need adjustment
+- [ ] Size positions knowing we could be wrong
+- [ ] Focus on drawdown reduction, not max returns
+
+---
+
+## Summary: The One-Page Version
+
+**What:** 200 DMA + 0.4% slope filter across cyclical sector indices
+
+**Why it works:**
+- Detects institutional money flows (not predicts)
+- Cyclical sectors trend because of economic/rate cycles
+- Concentration in winners, exit from losers
+
+**Results (2016-2025):**
+- 351% return vs 243% buy & hold
+- 29% max drawdown vs 49% buy & hold
+- Beat B&H in 6/10 years
+
+**What's robust:**
+- Trend following concept
+- Cyclical nature of sectors
+- Drawdown reduction
+
+**What's fitted:**
+- Exact parameters (0.4%, 10-day, top 3)
+- Specific sector selection
+
+**Forward-looking approach:**
+- Don't pre-select sectors, let signal decide
+- Focus on fundamentally cyclical sectors
+- Accept uncertainty, size accordingly
+
+**Execution:**
+- Use stocks/ETFs, not mutual funds
+- Liquid BeES for cash parking
+- Monthly rebalancing
